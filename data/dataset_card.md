@@ -144,4 +144,103 @@ The fit attribute contains three distinct values: fit, small and large.
 
 The listed categorical inconsistencies require further investigation before standardization.
 
-**Cleaning status:** Deferred to Phase IV. No values were modified.
+### 7.5 Domain Validation Assessment
+
+Domain validation was performed to identify potentially unreliable values and assess whether populated attributes conform to their expected meaning.
+
+#### Age Assessment
+
+| Age classification | Records |
+|---|---:|
+| Zero age | 24 |
+| Childhood age (1–12) | 40 |
+| Teenage age (13–17) | 227 |
+| Age 101–120 | 65 |
+| Age above 120 | 0 |
+
+The initial age assessment classified all ages outside the range of 18–100 as suspicious. This methodology was refined because customers or clothing wearers below 18 years of age are not necessarily invalid observations.
+
+A total of 129 records require closer contextual investigation, comprising zero ages, childhood ages and unusually high ages.
+
+Teenage ages are not considered data quality errors solely because they fall below 18.
+
+#### Other Domain Validation Checks
+
+| Validation rule | Flagged records |
+|---|---:|
+| Rating outside 1–10 | 0 |
+| Weight outside 50–500 lbs | 0 |
+| Height inches component above 11 | 0 |
+| Height outside 48–84 inches | 0 |
+| Negative clothing size | 0 |
+
+#### Historical Coverage
+
+- Earliest review: November 3, 2010.
+- Latest review: January 8, 2018.
+
+#### Conclusion
+
+The selected validation thresholds are exploratory screening rules rather than established business constraints. Unusual observations require contextual investigation before any correction or removal.
+
+No raw records were modified or deleted.
+
+### 7.6 Data Relationship Assessment
+
+Potential functional dependencies were investigated by grouping records according to customer and product identifiers and counting their distinct associated attribute values.
+
+| Relationship | Identifiers assessed | Identifiers with multiple values |
+|---|---:|---:|
+| Product to category | 5,850 | 5 |
+| Product to size | 5,850 | 5,404 |
+| Customer to age | 104,935 | 0 |
+| Customer to weight | 87,300 | 0 |
+
+#### Product Category Exceptions
+
+| Product identifier | Observed categories |
+|---|---|
+| 1788819 | dress, maxi |
+| 2245184 | top, tunic |
+| 2524821 | jacket, top |
+| 2279954 | jacket, jumpsuit |
+| 2566975 | sweater, top |
+
+#### Findings
+
+- Five product identifiers are associated with multiple category labels. These may represent legitimate classifications or inconsistent categorization.
+- A total of 5,404 products (92.38%) are associated with multiple size codes.
+- No customer identifiers were associated with multiple populated age values.
+- No customer identifiers were associated with multiple populated weight values.
+- Observed dependencies describe the current dataset and do not necessarily establish permanent business rules.
+
+#### Preliminary Design Implications
+
+- Customer and product information should be considered for separate entities.
+- Product sizes should be investigated as a separate entity or relationship.
+- Product category exceptions require investigation before determining relationship cardinality.
+- Customer measurement history should be supported according to EventStyle's business requirements.
+
+No records were modified during this assessment.
+
+### 7.7 Data Quality Summary
+
+The dataset contains 192,544 valid JSON records across 15 distinct fields.
+
+The assessment identified the following data quality and migration concerns:
+
+- Nine fields contain missing values.
+- A total of 189 duplicate records were detected beyond their first occurrence.
+- Numeric measurements, ratings and ages are represented as strings.
+- Review dates require conversion from textual representations.
+- Potential categorical inconsistencies and ambiguous category labels were identified.
+- A total of 129 age observations require closer contextual investigation.
+- Five product identifiers are associated with multiple category labels.
+
+The dataset provides sufficient information to proceed with entity identification and normalization.
+
+All identified issues will be considered during database design and addressed where appropriate during Phase IV.
+
+The original dataset remains unchanged.
+
+**Assessment tool:** `scripts/Profile_dataset.py`
