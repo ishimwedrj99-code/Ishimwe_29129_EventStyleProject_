@@ -2,14 +2,35 @@
 
 ## 1. Dataset Identification
 
-- **Dataset:** RentTheRunway Clothing Fit Feedback
-- **Source:** University of California, San Diego (UCSD) Recommender Systems Datasets
-- **Source URL:** https://cseweb.ucsd.edu/~jmcauley/datasets.html#clothing_fit
-- **Raw file:** data/raw/data.json.json
-- **Format:** JSON Lines (JSONL)
-- **Licence:** Pending verification
-- **Original collection date:** Not explicitly specified
-- **Inspection date:** November 30, 2026
+**Dataset name:** RentTheRunway Clothing Fit Feedback Dataset
+
+**Original creators:** Rishabh Misra, Mengting Wan and Julian McAuley
+
+**Original data provider:** RentTheRunway
+
+**Dataset repository:** University of California San Diego (UCSD), McAuley Lab
+
+**Source URL:** https://cseweb.ucsd.edu/~jmcauley/datasets.html#clothing_fit
+
+**Alternative distribution:** https://www.kaggle.com/datasets/rmisra/clothing-fit-dataset-for-size-recommendation
+
+**Raw file:** `data/raw/data.json.json`
+
+**Format:** JSON Lines (JSONL)
+
+**Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), as declared on the original researcher's Kaggle distribution. The UCSD download page does not explicitly specify a licence.
+
+**Licence URL:** https://creativecommons.org/licenses/by/4.0/
+
+**Data coverage period:** November 3, 2010 – January 8, 2018, established through local inspection of the review_date attribute.
+
+**Original collection date:** Exact extraction date not specified by the researchers.
+
+**Research publication date:** October 2018.
+
+**Inspection date:** November 30, 2026.
+
+**Licence verification date:** December 3, 2026.
 
 ## 2. Dataset Statistics
 
