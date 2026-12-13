@@ -1,1 +1,18 @@
+
+# Raw and processed datasets
 /data/raw/data.json.json
+/data/processed/*.csv
+
+# Python environment and generated files
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+
+# Local editor settings
+.vscode/
+scripts/.vscode/
+
